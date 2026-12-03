@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-mono: var(--font-jbmono);
+  --font-sans: var(--font-inter);
+}
+
+/* ————— studio palette (light) — cool porcelain + teal ————— */
+:root {
+  --paper: #f4f6f9;
+  --paper-2: #eff2f6;
+  --sheet: #fafcfe;
+  --card: #ffffff;
+  --card-2: #f3f5f9;
+  --line: #e4e8ef;
+  --line-soft: #edf0f5;
+  --line-strong: #d2d9e3;
+  --edge: #9aa6b7;
+  --ink: #101828;
+  --ink-2: #2a3547;
+  --muted: #5d6b81;
+  /* WCAG AA (≥ 4.5:1 on every light surface) for small helper text */
+  --muted-2: #5f6e84;
+
+  /* brand: teal-emerald */
+  --brand: #0d9488;
+  --brand-2: #14b8a6;
+  --brand-3: #7cd6c8;
+  --brand-deep: #0f766e;
+  --brand-tile: #e6f5f2;
+  --brand-tile-line: #bfe3da;
+
+  /* accents */
+  --green: #d3f0e3;
+  --green-2: #34d399;
+  --green-3: #10b981;
+  --green-deep: #047857;
+  --green-tile: #e9f7f1;
+  --green-tile-line: #bfe8d8;
+  --violet: #e4dcfb;
+  --violet-tile: #f1edfd;
+  --violet-tile-line: #d9cef7;
+  --violet-deep: #6d28d9;
+  --orange: #fdeeca;
+  --orange-deep: #b45309;
+  --mint: #d5f6ee;
+  --mint-deep: #0f766e;
+  --rust: #e11d48;
+  --rust-2: #f43f5e;
+  --rust-tile: #fdeff2;
+  --rust-tile-line: #f7ccd5;
+  --blue: #cfe8fd;
+  --blue-deep: #0369a1;
+  --teal: #c2efe7;
+  --teal-deep: #0d9488;
+  --rose: #fbd5dc;
+  --rose-deep: #be123c;
+  --olive: #e3f4c9;
+  --pink: #fbdcef;
+  --yellow: #fdeeb3;
+
+  /* diagram aliases (referenced by the scenes) */
+  --ok: #059669;
+  --ok-2: #10b981;
+  --ok-deep: #047857;
+  --warn: #d97706;
+  --warn-2: #fbbf24;
+  --warn-3: #f59e0b;
+  --danger: #e11d48;
+  --danger-2: #fb7185;
+  --info: #0284c7;
+  --info-2: #7dd3fc;
+  --screen: #f6f9fc;
+
+  /* shadows: soft & diffuse (no offset "sticker" look) */
+  --pop-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+  --pop-shadow-ink: 0 2px 6px rgba(13, 148, 136, 0.22), 0 8px 24px rgba(13, 148, 136, 0.16);
+  --scrim: rgba(9, 14, 26, 0.45);
+
+  /* scene backdrop */
+  --dot: #d5dce6;
+  --scene-glow: rgba(20, 184, 166, 0.10);
+
+  --font: var(--font-inter);
+  --font-display: var(--font-grotesk);
+}
+
+/* ————— isometric scene palette (light) ————— */
+:root {
+  --iso-blue-t: #d4eaf8; --iso-blue-l: #a8cfe8; --iso-blue-r: #7fb2d6;
+  --iso-violet-t: #e0dcf9; --iso-violet-l: #bdb4ef; --iso-violet-r: #998de0;
+  --iso-orange-t: #fbe8c4; --iso-orange-l: #f3cf8d; --iso-orange-r: #dfb061;
+  --iso-green-t: #d2f1df; --iso-green-l: #a3dfc2; --iso-green-r: #74c49d;
+  --iso-teal-t: #c6efe8; --iso-teal-l: #97dccf; --iso-teal-r: #6bc2b1;
+  --iso-rose-t: #fadbe2; --iso-rose-l: #f2b3c1; --iso-rose-r: #dd8b9f;
+  --iso-olive-t: #e5f3c4; --iso-olive-l: #cde697; --iso-olive-r: #a9cf6e;
+  --iso-yellow-t: #fcf1c3; --iso-yellow-l: #f6df8e; --iso-yellow-r: #ddbe5e;
+  --iso-stone-t: #e7ecf1; --iso-stone-l: #ccd6de; --iso-stone-r: #a9b8c4;
+}
+
+/* ————— dark theme — deep charcoal with teal glow ————— */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e1211;
+  --paper-2: #121615;
+  --sheet: #101514;
+  --card: #141917;
+  --card-2: #191f1d;
+  --line: #242c29;
+  --line-soft: #1b211f;
+  --line-strong: #303a36;
+  --edge: #4b5853;
+  --ink: #e9efec;
+  --ink-2: #ccd6d1;
+  --muted: #8fa09a;
+  /* WCAG AA (≥ 4.5:1 on every dark surface) for small helper text */
+  --muted-2: #8a9d96;
+
+  --brand: #2dd4bf;
+  --brand-2: #2dd4bf;
+  --brand-3: #5eead4;
+  --brand-deep: #7ef0e0;
+  --brand-tile: #103430;
+  --brand-tile-line: #1b4741;
+
+  --green: #164a35;
+  --green-2: #0f3a29;
+  --green-3: #34d399;
+  --green-deep: #6ee7b7;
+  --green-tile: #143829;
+  --green-tile-line: #1d4a37;
+  --violet: #372a5e;
+  --violet-tile: #2c2347;
+  --violet-tile-line: #3e3261;
+  --violet-deep: #c4b5fd;
+  --orange: #4a3514;
+  --orange-deep: #fcd34d;
+  --mint: #134e42;
+  --mint-deep: #99f6e4;
+  --rust: #f43f5e;
+  --rust-2: #fb7185;
+  --rust-tile: #3d1a24;
+  --rust-tile-line: #57242f;
+  --blue: #1e3d55;
+  --blue-deep: #a5d8f5;
+  --teal: #134e4a;
+  --teal-deep: #8ce8db;
+  --rose: #4c2028;
+  --rose-deep: #fda4af;
+  --olive: #3a4a20;
+  --pink: #4a2739;
+  --yellow: #4d4118;
+
+  --ok: #34d399;
+  --ok-2: #2dd4a3;
+  --ok-deep: #6ee7b7;
+  --warn: #fbbf24;
+  --warn-2: #f59e0b;
+  --warn-3: #d97706;
+  --danger: #fb7185;
+  --danger-2: #fda4af;
+  --info: #38bdf8;
+  --info-2: #7dd3fc;
+  --screen: #e7efe9;
+
+  --pop-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --pop-shadow-ink: 0 2px 8px rgba(45, 212, 191, 0.20), 0 10px 30px rgba(45, 212, 191, 0.12);
+  --scrim: rgba(2, 4, 4, 0.62);
+
+  --dot: #242c29;
+  --scene-glow: rgba(45, 212, 191, 0.08);
+
+  /* isometric scene palette (dark) */
+  --iso-blue-t: #1f3d57; --iso-blue-l: #182f44; --iso-blue-r: #122435;
+  --iso-violet-t: #33295b; --iso-violet-l: #282049; --iso-violet-r: #1e183a;
+  --iso-orange-t: #5a431b; --iso-orange-l: #483516; --iso-orange-r: #392a12;
+  --iso-green-t: #1c5138; --iso-green-l: #164230; --iso-green-r: #113526;
+  --iso-teal-t: #16514b; --iso-teal-l: #11413c; --iso-teal-r: #0d332f;
+  --iso-rose-t: #55202e; --iso-rose-l: #441925; --iso-rose-r: #35141d;
+  --iso-olive-t: #3d4c1e; --iso-olive-l: #313d18; --iso-olive-r: #273113;
+  --iso-yellow-t: #544a16; --iso-yellow-l: #433b12; --iso-yellow-r: #352e0e;
+  --iso-stone-t: #252e2b; --iso-stone-l: #1d2523; --iso-stone-r: #161c1a;
+}
+
+/* ————— base ————— */
+html {
+  background: var(--paper);
+  /* the page itself never scrolls horizontally (diagrams pan inside their own box) */
+  overflow-x: clip;
+}
+html,
+body {
+  font-family: var(--font);
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--brand);
+  color: #ffffff;
+}
+* {
+  border-color: var(--line);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* thin scrollbars that match the surface */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ————— surfaces ————— */
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--pop-shadow);
+}
+.pop {
+  box-shadow: var(--pop-shadow);
+}
+.pop-ink {
+  box-shadow: var(--pop-shadow-ink);
+}
+
+/* soft dot-grid backdrop used behind every scene */
+.scene-bg {
+  background-color: var(--sheet);
+  background-image:
+    radial-gradient(900px 420px at 50% -10%, var(--scene-glow), transparent 70%),
+    radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+  background-size: auto, 22px 22px;
+  background-position: center;
+}
+
+/* ————— animations ————— */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes dash-run {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.anim-pop {
+  animation: pop-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1;
+}
+.anim-fade {
+  animation: fade-in 0.5s ease both;
+}
+.anim-slide {
+  animation: slide-up 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.anim-toast {
+  animation: toast-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.anim-modal {
+  animation: modal-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.dash-flow {
+  animation: dash-run 1.1s linear infinite;
+}
+.pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+/* keyboard hint chips */
+kbd {
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--card-2);
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: var(--muted);
+}
+
+/* project list: 3 columns from 1400px — an unlayered rule so it wins over the
+   lg: utility regardless of Tailwind's variant sort order */
+@media (min-width: 1400px) {
+  .proj-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
